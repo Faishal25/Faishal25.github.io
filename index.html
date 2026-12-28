@@ -1,746 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Portofolio | M F Azhar S</title>
-    <!-- bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Faishal Azhar Suherman</title>
+<meta name="description" content="Electrical engineer with a master’s in AI from Institut Teknologi Bandung. Autonomous vehicles, IoT hardware and web apps.">
+<meta property="og:title" content="Muhammad Faishal Azhar Suherman">
+<meta property="og:description" content="Electrical engineer with a master’s in AI. Autonomous vehicles, IoT hardware and web apps.">
+<meta name="theme-color" content="#1539d8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231539d8'/%3E%3Crect x='11' y='6' width='10' height='20' rx='4' fill='%23fff'/%3E%3Crect x='13' y='11' width='6' height='4' rx='1' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-    <!-- Icon Bootstrap CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css" />
+<header class="nav" id="nav">
+  <a class="brand" href="#top">Faishal Azhar</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="#work">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-    <!-- Animation on Scroll CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-
-    <!-- My CSS -->
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body id="home">
-    <!-- Navbar -->
-
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm navbar fixed-top">
-      <div class="container">
-        <a class="navbar-brand" href="#">My Portofolio</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <a class="nav-link" aria-current="page" href="#home">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#about">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#skils">Skill</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#projects">Projects</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#galeri">Gallery</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact">Contact</a>
-            </li>
-          </ul>
-        </div>
+<main id="main">
+<section class="hero" id="top">
+  <div class="intro">
+    <h1>Muhammad Faishal Azhar Suherman</h1>
+    <p class="lead">Electrical engineer with a master’s in AI from Institut Teknologi Bandung. I work on autonomous vehicles, from their circuit boards to how they see the road, and I build web apps.</p>
+    <p class="actions"><a class="btn" href="#work">See my projects</a><a class="btn line" href="#contact">Contact me</a></p>
+  </div>
+  <div class="scene">
+    <canvas id="road" role="img" aria-label="Animated top view of a self-driving car on a four-lane road, detecting the vehicles around it."></canvas>
+    <div class="panel">
+      <div class="modes" role="group" aria-label="Choose what the car senses with">
+        <button type="button" data-mode="camera" aria-pressed="false">Camera</button>
+        <button type="button" data-mode="radar" aria-pressed="false">Radar</button>
+        <button type="button" data-mode="fused" aria-pressed="true">Both</button>
+        <button type="button" id="pause">Pause</button>
       </div>
-    </nav>
+      <p id="note" aria-live="polite">Together they give the type, position and speed of each vehicle.</p>
+      <p class="small">A simulation of radar-camera fusion, the topic of my master’s thesis.</p>
+    </div>
+  </div>
+</section>
 
-    <!-- akhir navbar -->
+<section class="band" id="work">
+  <h2>Projects</h2>
 
-    <!-- Jumbotron -->
+  <article class="feature">
+    <div class="shot">
+      <img src="img/hukumpedia.webp" width="1360" height="900" alt="Hukumpedia search results for “rumah sakit” beside a map of related articles">
+      <img class="phone" src="img/hukumpedia-phone.webp" width="420" height="909" alt="Hukumpedia showing a legal article on a phone" loading="lazy">
+    </div>
+    <div>
+      <h3>Hukumpedia</h3>
+      <p>Finds an article among 700 Indonesian regulations, mostly on health, then maps other articles that say something similar.</p>
+      <p>It began as applied research at ITB in 2025, comparing legal texts by meaning with Abstract Meaning Representation and a Neo4j knowledge graph. The current version needs no database.</p>
+      <p class="tools">Next.js, TypeScript, BM25 search, knowledge graph</p>
+      <p class="actions"><a class="btn" href="https://hukumpedia-one.vercel.app">Open Hukumpedia</a><a class="text" href="https://github.com/Faishal25/hukum_pedia">Source code</a></p>
+    </div>
+  </article>
 
-    <section class="jumbotron text-center">
-      <img src="img/Profil.png" alt="fotoprofil" width="200" class="rounded-circle img-thumbnail" />
-      <h1 class="display-4">Muhammad Faishal Azhar Suherman</h1>
-      <p class="lead"></p>
-      <div>
-        <a href="https://www.instagram.com/suhermanazhar/" class="ikon1"><img src="img/profiledata/1.png" alt="1" /></a>
-        <a href="https://www.linkedin.com/in/muhammad-faishal-azhar-suherman-31489821a" class="ikon1"><img src="img/profiledata/2.png" alt="1" /></a>
-        <a href="https://www.youtube.com/@sstudio7988" class="ikon1"><img src="img/profiledata/3.png" alt="1" /></a>
-        <a href="https://api.whatsapp.com/send/?phone=628733030801&text&type=phone_number&app_absent=0" class="ikon1"><img src="img/profiledata/4.png" alt="1" /></a>
-      </div>
+  <article class="feature flip">
+    <div class="shot">
+      <img src="img/market-radar.webp" width="1360" height="850" alt="Market Radar home screen with a 3D radar of stocks and ETFs" loading="lazy">
+    </div>
+    <div>
+      <h3>Market Radar</h3>
+      <p>Follows 91 US and Indonesian stocks and ETFs, and ranks them by how much attention their news and trading deserve today.</p>
+      <p>I backtested its rules. They did not reliably pick winners, and the app says so on its own Track record page.</p>
+      <p class="tools">Next.js, React, TypeScript, Gemini</p>
+      <p class="actions"><a class="btn" href="https://github.com/Faishal25/radar-market">View the source code</a></p>
+    </div>
+  </article>
+</section>
 
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-        <path
-          fill="#ffffff"
-          fill-opacity="1"
-          d="M0,128L48,112C96,96,192,64,288,53.3C384,43,480,53,576,74.7C672,96,768,128,864,128C960,128,1056,96,1152,85.3C1248,75,1344,85,1392,90.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
-        ></path>
-      </svg>
-    </section>
+<section class="band sekar" id="sekar">
+  <div class="sekar-text">
+    <h2>Sekar IoT won Grand Winner at Indonesia IoT Summit 2022</h2>
+    <p>A smart energy meter that keeps electricity costs in check. The panel measures power use in real time. The Android app shows the readings, sets a kWh limit and switches each outlet from anywhere.</p>
+    <p>Built during the Indobot Academy IoT Engineer Camp, part of Kampus Merdeka.</p>
+  </div>
+  <img class="cabinet" src="img/sekar-panel.webp" width="640" height="640" alt="Open Sekar IoT panel with breakers, relays, a controller board and three outlets" loading="lazy">
+  <div class="phones">
+    <img src="img/sekar-login.webp" alt="Sekar IoT login screen" loading="lazy">
+    <img src="img/sekar-monitor.webp" alt="Sekar IoT monitoring screen with energy, current and voltage" loading="lazy">
+    <img src="img/sekar-home.webp" alt="Sekar IoT home screen" loading="lazy">
+  </div>
+</section>
 
-    <!-- Akhir Jumbotron -->
+<section class="band">
+  <h2>More projects</h2>
+  <div class="pair">
+    <figure>
+      <img src="img/fpga.webp" width="640" height="640" alt="FPGA board with its display lit" loading="lazy">
+      <figcaption><h3>Distance relay on an FPGA</h3><p>Power line protection, simulated in MATLAB and then implemented on an FPGA.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="img/network.webp" width="640" height="640" alt="Wireshark window listing captured TCP packets" loading="lazy">
+      <figcaption><h3>Metro-E network setup</h3><p>Customer network installed and configured on MikroTik, with quality of service and faults analysed in Wireshark.</p></figcaption>
+    </figure>
+  </div>
+  <ul class="rows">
+    <li><h3>Gyro session logger</h3><p>Flutter app that reads a gyroscope over Bluetooth or serial, charts it live and saves each session.</p><a class="text" href="https://github.com/Faishal25/SSA_Windows">Source code<span class="vh"> for the gyro session logger</span></a></li>
+    <li><h3>HaloVet</h3><p>Chatbot API for a veterinary clinic. It handles registration, schedules and a first prediction from symptoms. FastAPI, scikit-learn and Vertex AI.</p><a class="text" href="https://github.com/Faishal25/tugas_besar_enterprise">Source code<span class="vh"> for HaloVet</span></a></li>
+    <li><h3>Headline generator</h3><p>A small transformer that writes news headlines from keywords, trained on 1,324 examples for a deep learning course.</p><a class="text" href="https://github.com/Faishal25/tugas_besar_deep_learning">Source code<span class="vh"> for the headline generator</span></a></li>
+    <li><h3>JamuIN</h3><p>Marketplace for small jamu producers that also suggests recipes from a photo of your ingredients. I worked on cloud computing in a team of six.</p><a class="text" href="https://github.com/JamuIn">Source code<span class="vh"> for JamuIN</span></a></li>
+  </ul>
+</section>
 
-    <!-- About -->
-    <section id="about">
-      <div class="container">
-        <div class="row text-center mb-3">
-          <div class="col">
-            <h2 data-aos="fade-down">About Me</h2>
-          </div>
-        </div>
-        <div class="row justify-content-center text-center">
-          <div class="col-md-4" data-aos="fade-right" data-aos-duration="1000">
-            <p class="fs-5">Saya Merupakan Mahasiswa Semester 8 Jurusan Teknik Elektro Universitas Padjadjaran, Saya Aktif dalam Organisasi Di Bidang Akademik maupun non Akademik</p>
-          </div>
-          <div class="col-md-4" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-            <p class="fs-5">Saya Memiliki Pengalaman magang dan studi dibidang Internet Of Things dan Web Development Serta Aktif dalam berbagai Project Baik Diperkuliahan maupun Industri.</p>
-          </div>
-        </div>
-      </div>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-        <path
-          fill="#e2edff"
-          fill-opacity="1"
-          d="M0,224L60,197.3C120,171,240,117,360,117.3C480,117,600,171,720,170.7C840,171,960,117,1080,117.3C1200,117,1320,171,1380,197.3L1440,224L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"
-        ></path>
-      </svg>
-    </section>
-    <!-- Akhir About -->
+<section class="band tint" id="experience">
+  <div class="split">
+    <div>
+      <h2>Experience</h2>
+      <ol class="jobs">
+        <li><p class="when">May 2024 – Present</p><div><h3>Teacher and IT support</h3><p class="org">PKBM Jembar Kabisa</p><ul><li>Teach basic computer studies and mathematics to junior and senior high school equivalency classes (Paket B and C) of up to 50 students.</li><li>Run practical training for work, from office computer skills to sewing and coffee brewing.</li><li>Maintain and repair the hardware and software used in daily teaching.</li></ul></div></li>
+        <li><p class="when">Dec 2025 – Aug 2026</p><div><h3>Junior engineer intern</h3><p class="org">Sibernetika Teknologi Industri, Bandung</p><p>Circuit boards for autonomous vehicles, covering power, communication and control, from design to assembly and testing.</p></div></li>
+        <li><p class="when">Sep 2024 – Feb 2025</p><div><h3>Project manager, autonomous vehicle</h3><p class="org">Universitas Padjadjaran</p><p>Led five students, a team of six with me, on a university autonomous vehicle project.</p></div></li>
+        <li><p class="when">2023</p><div><h3>Cloud computing student</h3><p class="org">Bangkit Academy</p><p>Built JamuIN as the final team project.</p></div></li>
+        <li><p class="when">Aug – Dec 2022</p><div><h3>IoT engineer camp</h3><p class="org">Indobot Academy, Kampus Merdeka</p><p>Built Sekar IoT, the Grand Winner project.</p></div></li>
+        <li><p class="when">Feb – Aug 2021</p><div><h3>Digital electronics lab assistant</h3><p class="org">Universitas Padjadjaran</p><p>Helped teach electrical engineering students in the lab.</p></div></li>
+      </ol>
+    </div>
+    <div class="me">
+      <img src="img/profile.webp" width="900" height="900" alt="Portrait of Faishal in a blue work jacket" loading="lazy">
+      <h2>Education</h2>
+      <h3>Master’s in Informatics, AI</h3>
+      <p>Institut Teknologi Bandung, 2024 – 2026</p>
+      <h3>Bachelor’s in Electrical Engineering</h3>
+      <p>Universitas Padjadjaran, 2019 – 2024<br>GPA 3.75</p>
+    </div>
+  </div>
+</section>
 
-    <!-- Awal Skill -->
-    <section id="skils">
-      <div class="container">
-        <div class="row text-center">
-          <div class="col mb-3">
-            <h2 data-aos="fade-up">Skill</h2>
-          </div>
-        </div>
-        <div class="container text-center">
-          <div class="row justify-content-center">
-            <div class="col-md-3 mb-3" data-aos="flip-up" data-aos-duration="1000">
-              <div class="card skill-hover">
-                <div class="card-body">
-                  <div class="row justify-content-between">
-                    <div class="col-md-6">
-                      <img src="img/ikon/a.webp" alt="1" class="imgskill" />
-                    </div>
-                    <div class="col-md-6 skill-font">HTML</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3 mb-3" data-aos="flip-up" data-aos-duration="1000">
-              <div class="card skill-hover">
-                <div class="card-body">
-                  <div class="row justify-content-between">
-                    <div class="col-md-6">
-                      <img src="img/ikon/b.webp" alt="1" class="imgskill" />
-                    </div>
-                    <div class="col-md-6 skill-font">CSS</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3 mb-3" data-aos="flip-up" data-aos-duration="1000">
-              <div class="card skill-hover">
-                <div class="card-body">
-                  <div class="row justify-content-between">
-                    <div class="col-md-6">
-                      <img src="img/ikon/c.png" alt="1" class="imgskill" />
-                    </div>
-                    <div class="col-md-6 skill-font">Bootstrap</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3 mb-3" data-aos="flip-up" data-aos-duration="1000">
-              <div class="card skill-hover">
-                <div class="card-body">
-                  <div class="row justify-content-between">
-                    <div class="col-md-6">
-                      <img src="img/ikon/d.webp" alt="1" class="imgskill" />
-                    </div>
-                    <div class="col-md-6 skill-font">JavaScript</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3 mb-3" data-aos="flip-up" data-aos-duration="1000">
-              <div class="card skill-hover">
-                <div class="card-body">
-                  <div class="row justify-content-between">
-                    <div class="col-md-6">
-                      <img src="img/ikon/e.png" alt="1" class="imgskill" />
-                    </div>
-                    <div class="col-md-6 skill-font">Sass</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3 mb-3" data-aos="flip-up" data-aos-duration="1000">
-              <div class="card skill-hover">
-                <div class="card-body">
-                  <div class="row justify-content-between">
-                    <div class="col-md-6">
-                      <img src="img/ikon/f.png" alt="1" class="imgskill" />
-                    </div>
-                    <div class="col-md-6 skill-font">Arduino</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3 mb-3" data-aos="flip-up" data-aos-duration="1000">
-              <div class="card skill-hover">
-                <div class="card-body">
-                  <div class="row justify-content-between">
-                    <div class="col-md-6">
-                      <img src="img/ikon/g.png" alt="1" class="imgskill" />
-                    </div>
-                    <div class="col-md-6 skill-font">Blynk</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3 mb-3" data-aos="flip-up" data-aos-duration="1000">
-              <div class="card skill-hover">
-                <div class="card-body">
-                  <div class="row justify-content-between">
-                    <div class="col-md-6">
-                      <img src="img/ikon/h.png" alt="1" class="imgskill" />
-                    </div>
-                    <div class="col-md-6 skill-font">Phyton</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3 mb-3" data-aos="flip-up" data-aos-duration="1000">
-              <div class="card skill-hover">
-                <div class="card-body">
-                  <div class="row justify-content-between">
-                    <div class="col-md-6">
-                      <img src="img/ikon/i.png" alt="1" class="imgskill" />
-                    </div>
-                    <div class="col-md-6 skill-font">MATLAB</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3 mb-3" data-aos="flip-up" data-aos-duration="1000">
-              <div class="card skill-hover">
-                <div class="card-body">
-                  <div class="row justify-content-between">
-                    <div class="col-md-6">
-                      <img src="img/ikon/j.png" alt="1" class="imgskill" />
-                    </div>
-                    <div class="col-md-6 skill-font">Firebase</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3 mb-3" data-aos="flip-up" data-aos-duration="1000">
-              <div class="card skill-hover">
-                <div class="card-body">
-                  <div class="row justify-content-between">
-                    <div class="col-md-6">
-                      <img src="img/ikon/k.png" alt="1" class="imgskill" />
-                    </div>
-                    <div class="col-md-6 skill-font">MySQL</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3 mb-3" data-aos="flip-up" data-aos-duration="1000">
-              <div class="card skill-hover">
-                <div class="card-body">
-                  <div class="row justify-content-between">
-                    <div class="col-md-6">
-                      <img src="img/ikon/l.png" alt="1" class="imgskill" />
-                    </div>
-                    <div class="col-md-6 skill-font">MultiSim</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3 mb-3" data-aos="flip-up" data-aos-duration="1000">
-              <div class="card skill-hover">
-                <div class="card-body">
-                  <div class="row justify-content-between">
-                    <div class="col-md-6">
-                      <img src="img/ikon/m.png" alt="1" class="imgskill" />
-                    </div>
-                    <div class="col-md-6 skill-font">Xilinx</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Akhir Skill -->
+<section class="band" id="skills">
+  <h2>Skills, from the board up</h2>
+  <dl class="layers">
+    <div><dt>Interfaces</dt><dd>TypeScript, JavaScript, React, Next.js, Flutter, HTML, CSS, Sass, Bootstrap, Blynk</dd></div>
+    <div><dt>AI and data</dt><dd>Python, transformers, scikit-learn, knowledge graphs, Neo4j, radar-camera fusion</dd></div>
+    <div><dt>Servers and networks</dt><dd>FastAPI, Flask, Docker, Firebase, MySQL, MikroTik, Wireshark</dd></div>
+    <div><dt>Hardware</dt><dd>PCB design, Arduino, FPGA with Xilinx, MATLAB, Multisim</dd></div>
+  </dl>
+</section>
 
-    <!-- Projects -->
-    <section id="projects">
-      <div class="container">
-        <div class="row text-center">
-          <div class="col mb-3">
-            <h2 data-aos="fade-up">My Projects</h2>
-          </div>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-md-4 mb-3">
-            <div class="card" data-aos="flip-left" data-aos-offset="450" data-aos-duration="1000">
-              <img src="img/Projekan/1.png" class="card-img-top" alt="Project1" />
-              <div class="card-body text-center">
-                <h5 class="card-title">Hardware Sekar IoT</h5>
-                <p class="card-text">
-                  Sekar IoT merupakan implementasi alat di bidang smart energy untuk mengendalikan biaya listrik melalui monitoring dan kontrol pada penggunaan listrik yang dapat dioperasikan secara jarak jauh dan hasil real time.
-                </p>
-                <a href="https://www.linkedin.com/in/muhammad-faishal-azhar-suherman-31489821a" class="btn btn-primary"><i class="bi bi-link-45deg"></i> Link Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-3">
-            <div class="card" data-aos="flip-left" data-aos-offset="450" data-aos-duration="1000" data-aos-delay="100">
-              <img src="img/Projekan/2.png" class="card-img-top" alt="Project2" />
-              <div class="card-body text-center">
-                <h5 class="card-title">Aplikasi Android Sekar IoT</h5>
-                <p class="card-text">
-                  Pembuatan Project Aplikasi Sekar IoT dimana aplikasi ini dirancang untuk bisa memonitoring penggunaan listrik, mengendalikan batasan listrik keluaran, dan kontrol penggunaan listrik yang dapat dioperasikan dari jarak jauh.
-                </p>
-                <a href="https://www.linkedin.com/in/muhammad-faishal-azhar-suherman-31489821a" class="btn btn-primary"><i class="bi bi-link-45deg"></i> Link Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-3">
-            <div class="card" data-aos="flip-left" data-aos-offset="450" data-aos-duration="1000" data-aos-delay="200">
-              <img src="img/Projekan/3.png" class="card-img-top" alt="Project3" />
-              <div class="card-body text-center">
-                <h5 class="card-title">Konfigurasi Metro-E</h5>
-                <p class="card-text">
-                  Pemasangan dan konfigurasi jaringan pelanggan dengan "Mikrotik", serta menganalisis hasil kerja jaringan dengan menggunakan Wire Shark untuk mengetahui Kualitas QoS serta jenis gangguan yang dihadapi.
-                </p>
-                <a href="https://www.linkedin.com/in/muhammad-faishal-azhar-suherman-31489821a" class="btn btn-primary"><i class="bi bi-link-45deg"></i> Link Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-3">
-            <div class="card" data-aos="flip-left" data-aos-offset="200" data-aos-duration="1000" data-aos-delay="300">
-              <img src="img/Projekan/4.png" class="card-img-top" alt="Project4" />
-              <div class="card-body text-center">
-                <h5 class="card-title">Distance Relay dengan FPGA</h5>
-                <p class="card-text">Pembuatan Simulasi Rangkaian Distance Relay dengan MATLAB dan melakukan implementasi hasil simulasi dengan menggunakan FPGA sebagai sistem Distance Relay.</p>
-                <a href="https://www.linkedin.com/in/muhammad-faishal-azhar-suherman-31489821a" class="btn btn-primary"><i class="bi bi-link-45deg"></i> Link Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-3">
-            <div class="card" data-aos="flip-left" data-aos-offset="200" data-aos-duration="1000" data-aos-delay="400">
-              <img src="img/Projekan/5.png" class="card-img-top" alt="Project5" />
-              <div class="card-body text-center">
-                <h5 class="card-title">Web Portofolio</h5>
-                <p class="card-text">Pembuatan Website portofolio sederhana sebagai media personal branding untuk memperkenalkan skill yang telah dikuasai sampai saat ini dan siap untuk diimplementasikan dalam dunia kerja.</p>
-                <a href="https://www.linkedin.com/in/muhammad-faishal-azhar-suherman-31489821a" class="btn btn-primary"><i class="bi bi-link-45deg"></i> Link Project</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-        <path fill="#ffffff" fill-opacity="1" d="M0,128L120,138.7C240,149,480,171,720,170.7C960,171,1200,149,1320,138.7L1440,128L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path>
-      </svg>
-    </section>
-    <!-- Akhir Project -->
+<section class="band tint" id="certificates">
+  <h2>Certificates</h2>
+  <div class="certs" id="certs">
+    <button type="button"><img src="img/cert-grand-winner.webp" width="700" height="500" alt="" loading="lazy"><b>Grand Winner, Indonesia IoT Summit</b><span>Indobot Academy, 2022</span></button>
+    <button type="button"><img src="img/cert-iot-camp.webp" width="700" height="500" alt="" loading="lazy"><b>IoT Engineer Camp</b><span>Indobot Academy, 2022</span></button>
+    <button type="button"><img src="img/cert-aims.webp" width="700" height="500" alt="" loading="lazy"><b>Host, AIMS 2021 conference</b><span>AI and mechatronics, Bandung</span></button>
+    <button type="button"><img src="img/cert-progate.webp" width="700" height="500" alt="" loading="lazy"><b>Web development path, Node.js</b><span>Progate, 2021</span></button>
+    <button type="button"><img src="img/cert-matlab.webp" width="700" height="500" alt="" loading="lazy"><b>MATLAB for dynamic systems and robotics</b><span>Unpar and IEEE, 2020</span></button>
+    <button type="button"><img src="img/cert-arduino.webp" width="700" height="500" alt="" loading="lazy"><b>Speaker, Arduino training</b><span>HMTE Unpad, 2020</span></button>
+  </div>
+  <p class="also">Also: IEEE student member (2021), Harisenin web developer course (2021), eight Progate courses (2021) and Japanese JLPT N5 (2018).</p>
+</section>
 
-    <!-- Produk -->
-    <section id="my-product">
-      <div class="container">
-        <div class="row text-center mb-3">
-          <div class="col">
-            <h2>My Product</h2>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-6 col-lg-4 mb-3">
-            <div class="produk-box">
-              <h4 class="produk1">LOGIN PAGE SEKAR IoT</h4>
-              <img src="img/Product/1.png" alt="Produk1" class="produk-login1" />
-              <a href="#" class="btn btn-light produk-detail-button"><i class="bi bi-ticket-detailed-fill"></i> Details</a>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4 mb-3">
-            <div class="produk-box">
-              <h4 class="produk1">HOME PAGE SEKAR IoT</h4>
-              <img src="img/Product/2.png" alt="Produk1" class="produk-login1" />
-              <a href="#" class="btn btn-light produk-detail-button"><i class="bi bi-ticket-detailed-fill"></i> Details</a>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4 mb-3">
-            <div class="produk-box">
-              <h4 class="produk1">MONITORING SEKAR IoT</h4>
-              <img src="img/Product/3.png" alt="Produk1" class="produk-login1" />
-              <a href="#" class="btn btn-light produk-detail-button"><i class="bi bi-ticket-detailed-fill"></i> Details</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Akhir Produk -->
+<section class="band contact" id="contact">
+  <div class="split">
+    <div>
+      <h2>Contact me</h2>
+      <p class="lead">Working on vehicles, connected hardware or a web app? Send a message.</p>
+      <ul class="social">
+        <li><a href="https://www.linkedin.com/in/muhammad-faishal-azhar-suherman-31489821a/">LinkedIn</a></li>
+        <li><a href="https://github.com/Faishal25">GitHub</a></li>
+        <li><a href="https://api.whatsapp.com/send/?phone=628733030801">WhatsApp</a></li>
+        <li><a href="https://www.instagram.com/suhermanazhar/">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@sstudio7988">YouTube</a></li>
+      </ul>
+    </div>
+    <form id="form">
+      <label for="name">Name</label>
+      <input id="name" name="nama" autocomplete="name" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="message">Message</label>
+      <textarea id="message" name="pesan" rows="5" required></textarea>
+      <button class="btn" type="submit">Send message</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
 
-    <!-- Awal Sertifikat -->
-    <section id="my-serti">
-      <div class="container text-center my-3">
-        <div class="row mx-auto my-auto justify-content-center">
-          <h2 data-aos="fade-down" class="mb-3">My Certificate</h2>
-          <div data-aos="flip-left" id="recipeCarousel" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner" role="listbox">
-              <div class="carousel-item active">
-                <div class="col-md-4">
-                  <div class="card">
-                    <div class="card-img">
-                      <img src="img/serti/a.png" class="img-fluid" />
-                    </div>
-                    <div class="card-img-overlay"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <div class="col-md-4">
-                  <div class="card">
-                    <div class="card-img">
-                      <img src="img/serti/b.png" class="img-fluid" />
-                    </div>
-                    <div class="card-img-overlay"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <div class="col-md-4">
-                  <div class="card">
-                    <div class="card-img">
-                      <img src="img/serti/c1.png" class="img-fluid" />
-                    </div>
-                    <div class="card-img-overlay"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <div class="col-md-4">
-                  <div class="card">
-                    <div class="card-img">
-                      <img src="img/serti/c2.png" class="img-fluid" />
-                    </div>
-                    <div class="card-img-overlay"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <div class="col-md-4">
-                  <div class="card">
-                    <div class="card-img">
-                      <img src="img/serti/d.png" class="img-fluid" />
-                    </div>
-                    <div class="card-img-overlay"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <div class="col-md-4">
-                  <div class="card">
-                    <div class="card-img">
-                      <img src="img/serti/e.png" class="img-fluid" />
-                    </div>
-                    <div class="card-img-overlay"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <div class="col-md-4">
-                  <div class="card">
-                    <div class="card-img">
-                      <img src="img/serti/f.png" class="img-fluid" />
-                    </div>
-                    <div class="card-img-overlay"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <div class="col-md-4">
-                  <div class="card">
-                    <div class="card-img">
-                      <img src="img/serti/g.png" class="img-fluid" />
-                    </div>
-                    <div class="card-img-overlay"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <div class="col-md-4">
-                  <div class="card">
-                    <div class="card-img">
-                      <img src="img/serti/h.png" class="img-fluid" />
-                    </div>
-                    <div class="card-img-overlay"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <div class="col-md-4">
-                  <div class="card">
-                    <div class="card-img">
-                      <img src="img/serti/i.png" class="img-fluid" />
-                    </div>
-                    <div class="card-img-overlay"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <div class="col-md-4">
-                  <div class="card">
-                    <div class="card-img">
-                      <img src="img/serti/j.png" class="img-fluid" />
-                    </div>
-                    <div class="card-img-overlay"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <div class="col-md-4">
-                  <div class="card">
-                    <div class="card-img">
-                      <img src="img/serti/k.png" class="img-fluid" />
-                    </div>
-                    <div class="card-img-overlay"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <a class="carousel-control-prev bg-transparent w-aut" href="#recipeCarousel" role="button" data-bs-slide="prev">
-              <span class="carousel-control-prev-icon bg-black" aria-hidden="true"></span>
-            </a>
-            <a class="carousel-control-next bg-transparent w-aut" href="#recipeCarousel" role="button" data-bs-slide="next">
-              <span class="carousel-control-next-icon bg-black" aria-hidden="true"></span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Akhir Sertifikat -->
+<footer><p>© 2026 Muhammad Faishal Azhar Suherman</p><a href="#top">Back to top</a></footer>
 
-    <!-- Galery -->
-    <section id="galeri">
-      <div class="container">
-        <div class="row text-center mb-3">
-          <div class="col">
-            <h2 data-aos="fade-up">Gallery</h2>
-          </div>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-md-3">
-            <a href="">
-              <img src="img/galeri/thumbnail/1.png" alt="galeri1" class="img-fluid gallery-img" />
-            </a>
-          </div>
-          <div class="col-md-3">
-            <a href="">
-              <img src="img/galeri/thumbnail/2.png" alt="galeri1" class="img-fluid gallery-img" />
-            </a>
-          </div>
-          <div class="col-md-3">
-            <a href="">
-              <img src="img/galeri/thumbnail/3.png" alt="galeri1" class="img-fluid gallery-img" />
-            </a>
-          </div>
-          <div class="col-md-3">
-            <a href="">
-              <img src="img/galeri/thumbnail/4.png" alt="galeri1" class="img-fluid gallery-img" />
-            </a>
-          </div>
-          <div class="col-md-3">
-            <a href="">
-              <img src="img/galeri/thumbnail/5.png" alt="galeri1" class="img-fluid gallery-img" />
-            </a>
-          </div>
-          <div class="col-md-3">
-            <a href="">
-              <img src="img/galeri/thumbnail/6.png" alt="galeri1" class="img-fluid gallery-img" />
-            </a>
-          </div>
-          <div class="col-md-3">
-            <a href="">
-              <img src="img/galeri/thumbnail/7.png" alt="galeri1" class="img-fluid gallery-img" />
-            </a>
-          </div>
-          <div class="col-md-3">
-            <a href="">
-              <img src="img/galeri/thumbnail/8.png" alt="galeri1" class="img-fluid gallery-img" />
-            </a>
-          </div>
-          <div class="col-md-3">
-            <a href="">
-              <img src="img/galeri/thumbnail/9.png" alt="galeri1" class="img-fluid gallery-img" />
-            </a>
-          </div>
-          <div class="col-md-3">
-            <a href="">
-              <img src="img/galeri/thumbnail/10.png" alt="galeri1" class="img-fluid gallery-img" />
-            </a>
-          </div>
-          <div class="col-md-3">
-            <a href="">
-              <img src="img/galeri/thumbnail/11.png" alt="galeri1" class="img-fluid gallery-img" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Akhir Galery -->
-
-    <!-- Contact -->
-    <section id="contact">
-      <div class="container">
-        <div class="row text-center mb-3">
-          <div class="col">
-            <h2 data-aos="fade-up">Contact Me</h2>
-          </div>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-md-6">
-            <div class="alert alert-success alert-dismissible fade show d-none my-alert" role="alert">
-              <i class="bi bi-check-circle-fill"></i> <strong>Terima kasih!</strong> Pesanmu Sudah Terkirim.
-              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-            <form name="form-porto">
-              <div class="mb-3">
-                <label for="name" class="form-label">Nama Lengkap</label>
-                <input type="text" class="form-control" id="name" aria-describedby="name" name="nama" />
-              </div>
-              <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="email" name="email" />
-              </div>
-              <div class="mb-3">
-                <label for="pesan" class="form-label">Pesan</label>
-                <textarea class="form-control" id="Pesan" rows="3" name="pesan"></textarea>
-              </div>
-              <div class="col-mb-3 text-center">
-                <button type="submit" class="btn btn-primary btn-kirim"><i class="bi bi-send"></i> Sent</button>
-
-                <!-- tombol submit tapi buat versi loading -->
-                <button class="btn btn-primary btn-loading d-none" type="button" disabled>
-                  <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
-                  Loading...
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-        <path fill="#0d6efd" fill-opacity="1" d="M0,128L120,138.7C240,149,480,171,720,170.7C960,171,1200,149,1320,138.7L1440,128L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path>
-      </svg>
-    </section>
-    <!-- Akhir Contact -->
-
-    <!-- Footer -->
-    <footer class="bg-primary text-white text-center pb-5">
-      <p>Created by <i class="bi bi-star-fill"></i> <a href="https://www.instagram.com/suhermanazhar/" class="text-white fw-bold">Muhammad Faishal Azhar Suherman</a></p>
-    </footer>
-    <!-- Akhir Footer -->
-
-    <!-- Script untuk boostrap -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>
-
-    <!-- Script untuk AoS -->
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-      const galeriImage = document.querySelectorAll(".gallery-img");
-
-      galeriImage.forEach((img, i) => {
-        img.dataset.aos = "fade-down";
-        img.dataset.aosDelay = i * 100;
-        img.dataset.aosDuration = 1000;
-      });
-      AOS.init({
-        once: true, // animasi hanya berjalan sekali saat scroll
-      });
-    </script>
-
-    <!-- Script untuk Animasi GSAP-->
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
-
-    <!-- Script untuk animasi text GSAP dengan plugin text -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/TextPlugin.min.js"></script>
-
-    <!-- Script untuk implementasi animasi ke class pada HTML -->
-    <script>
-      gsap.registerPlugin(TextPlugin);
-      gsap.from(".jumbotron img", { duration: 1, rotateY: -300, opacity: 0 });
-      gsap.from(".navbar", { duration: 1.5, y: "-100%", opacity: 0, ease: "slow" });
-      gsap.from(".display-4", { duration: 1, x: -50, opacity: 0, delay: 0.75, ease: "back" });
-      gsap.to(".lead", { duration: 2, delay: 1.5, text: "Student | Electrical Engineering" });
-    </script>
-
-    <!-- Script untuk Contact Person -->
-    <script>
-      const scriptURL = "https://script.google.com/macros/s/AKfycbz28topKSndKgbtkJzM8yGCCy8EFRauGGrT8DRF_Y-KMPrpOjJxitMYXpWBvyq7jBl2/exec";
-      const form = document.forms["form-porto"];
-      const btnKirim = document.querySelector(".btn-kirim");
-      const btnLoading = document.querySelector(".btn-loading");
-      const myAlert = document.querySelector(".my-alert");
-
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        //ketika tombol submit di klik
-        // tampilkan tombol loading hilangkan tombol kirim
-
-        btnLoading.classList.toggle("d-none");
-        btnKirim.classList.toggle("d-none");
-
-        fetch(scriptURL, { method: "POST", body: new FormData(form) })
-          .then((response) => {
-            //tampil tombol kirim, hilangkan tombol login
-            btnLoading.classList.toggle("d-none");
-            btnKirim.classList.toggle("d-none");
-            //tampil alert
-            myAlert.classList.toggle("d-none");
-
-            //reset form
-            form.reset();
-
-            //pemberitahuan ke konsol bahwa responnya proses pengiriman
-            console.log("Success!", response);
-          })
-          .catch((error) => console.error("Error!", error.message));
-      });
-    </script>
-
-    <!-- Script untuk tilts JS untuk animasi 3d saat cursor terdeteksi -->
-    <script type="text/javascript" src="js/vanilla-tilt.min.js"></script>
-    <script type="text/javascript">
-      VanillaTilt.init(document.querySelectorAll(".produk-box"), {
-        max: 20,
-        speed: 1000,
-        glare: true,
-        "max-glare": 0.3,
-      });
-    </script>
-
-    <!-- Script untuk carousel -->
-
-    <script>
-      let items = document.querySelectorAll(".carousel .carousel-item");
-
-      items.forEach((el) => {
-        const minPerSlide = 3;
-        let next = el.nextElementSibling;
-        for (var i = 1; i < minPerSlide; i++) {
-          if (!next) {
-            // wrap carousel by using first child
-            next = items[0];
-          }
-          let cloneChild = next.cloneNode(true);
-          el.appendChild(cloneChild.children[0]);
-          next = next.nextElementSibling;
-        }
-      });
-    </script>
-  </body>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <img src="data:," alt="">
+  <div><p id="viewer-title"></p><button type="button" class="btn">Close</button></div>
+</dialog>
+<script src="js/main.js"></script>
+</body>
 </html>
