@@ -100,13 +100,13 @@ document.querySelectorAll(".film").forEach((film) => {
     if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
     ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H);
     const y = (v) => H / 2 - (Math.max(-5, Math.min(5, v)) / 5) * (H / 2 - 12);
-    ctx.lineWidth = 1; ctx.strokeStyle = "#cac4d0";
+    ctx.lineWidth = 1; ctx.strokeStyle = "#48454f";
     for (let g = -4; g <= 4; g += 2) { ctx.beginPath(); ctx.moveTo(0, y(g)); ctx.lineTo(W, y(g)); ctx.stroke(); }
     if (!pts.length) {
-      ctx.fillStyle = "#49454f"; ctx.font = "600 16px Overpass, Arial"; ctx.textAlign = "center";
+      ctx.fillStyle = "#cac4d0"; ctx.font = "600 16px 'Plus Jakarta Sans', Arial"; ctx.textAlign = "center";
       ctx.fillText("Tekan Start untuk memulai...", W / 2, H / 2 - 12); return;
     }
-    ["#d93025", "#1e8e3e", "#1a73e8"].forEach((c, k) => {
+    ["#ff8a80", "#6ee7a0", "#7cb8ff"].forEach((c, k) => {
       ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.beginPath();
       pts.forEach((p, i) => ctx.lineTo((i / (MAX - 1)) * W, y(p[k]))); ctx.stroke();
     });
