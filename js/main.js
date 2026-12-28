@@ -26,16 +26,18 @@
   items.forEach((a) => spy.observe(document.querySelector(a.hash)));
 }
 
-/* Certificates */
+/* Certificates and experience photos */
 {
   const viewer = document.getElementById("viewer");
-  document.getElementById("certs").addEventListener("click", (e) => {
-    const b = e.target.closest("button");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("#certs button, .shots button");
     if (!b) return;
-    const title = b.querySelector("b").textContent;
+    const pic = b.querySelector("img");
+    const cert = b.querySelector("b");
+    const title = cert ? cert.textContent : pic.alt;
     const img = viewer.querySelector("img");
-    img.src = b.querySelector("img").src;
-    img.alt = "Certificate: " + title;
+    img.src = pic.src;
+    img.alt = cert ? "Certificate: " + title : title;
     document.getElementById("viewer-title").textContent = title;
     viewer.showModal();
   });

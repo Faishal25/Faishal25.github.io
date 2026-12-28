@@ -96,6 +96,10 @@ h1{font-size:clamp(38px,4.7vw,68px);font-weight:800;letter-spacing:-.03em;line-h
 .jobs>li>div{grid-column:-2}
 .jobs ul{list-style:disc;padding-left:20px}
 .jobs ul li+li{margin-top:6px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px}
+.shots button{display:block;padding:0;border:0;background:none;border-radius:8px;overflow:hidden}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .25s}
+.shots button:hover img{transform:scale(1.05)}
 .org{font-weight:600;margin:4px 0 8px}
 .me img{border-radius:10px;margin-bottom:36px}
 .me h2{font-size:32px}
@@ -121,7 +125,8 @@ dd{font-size:18px}
 .also{margin-top:40px;max-width:44em}
 dialog{width:min(940px,94vw);padding:0;border:0;border-radius:10px;background:#fff;color:var(--ink)}
 dialog::backdrop{background:#0a1b66d9}
-dialog img{width:100%}
+dialog img{display:block;width:100%;max-height:calc(92vh - 150px);object-fit:contain;background:var(--night)}
+dialog .btn{flex:none}
 dialog div{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 20px;font-weight:600}
 
 /* Contact */
