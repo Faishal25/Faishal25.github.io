@@ -52,8 +52,29 @@
   </div>
 </section>
 
-<section class="band" id="work">
-  <h2>Projects</h2>
+<div id="work">
+<section class="band thesis" id="thesis">
+  <div>
+    <h2>Radar and cameras, one view of the road</h2>
+    <p class="lead">My master’s thesis, RCBEV, detects the objects around a self-driving car. It fuses radar and six cameras into a single bird’s-eye view.</p>
+    <ol class="steps">
+      <li><b>Align</b><span>Match radar and camera data in time and viewpoint</span></li>
+      <li><b>Cameras</b><span>Find and outline each object</span></li>
+      <li><b>Radar</b><span>Add distance and movement, also at night and in rain</span></li>
+      <li><b>Fuse</b><span>Combine both into one bird’s-eye view</span></li>
+      <li><b>Report</b><span>Output labelled boxes with motion hints</span></li>
+    </ol>
+    <p class="tools">nuScenes dataset, sensor fusion, 3D object detection</p>
+    <p class="actions"><a class="btn" href="https://www.linkedin.com/posts/muhammad-faishal-azhar-suherman-31489821a_bev-sensorfusion-radar-activity-7395701961452449792-Lzox">Read the post on LinkedIn</a></p>
+  </div>
+  <div class="film">
+    <video muted loop playsinline preload="none" width="720" height="870" poster="img/thesis.webp" src="video/thesis.mp4" aria-label="RCBEV output: detected objects boxed in six camera views and in a bird’s-eye view"></video>
+    <button type="button">Play</button>
+  </div>
+</section>
+
+<section class="band">
+  <h2>More of my projects</h2>
 
   <article class="feature">
     <div class="shot">
@@ -68,7 +89,7 @@
       <p>Finds an article among 700 Indonesian regulations, mostly on health, then maps other articles that say something similar.</p>
       <p>It began as applied research at ITB in 2025, comparing legal texts by meaning with Abstract Meaning Representation and a Neo4j knowledge graph.</p>
       <p class="tools">Next.js, TypeScript, BM25 search, knowledge graph</p>
-      <p class="actions"><a class="btn" href="https://hukumpedia-one.vercel.app">Open Hukumpedia</a><a class="text" href="https://github.com/Faishal25/hukum_pedia">Source code<span class="vh"> for Hukumpedia</span></a></p>
+      <p class="actions"><a class="btn" href="https://hukumpedia-one.vercel.app">Open Hukumpedia</a></p>
     </div>
   </article>
 
@@ -82,9 +103,9 @@
     <div>
       <h3>Market Radar</h3>
       <p>Follows 91 US and Indonesian stocks and ETFs, and ranks them by how much attention their news and trading deserve today.</p>
-      <p>I backtested its rules. They did not reliably pick winners, and the app says so on its own Track record page.</p>
+      <p>Every score comes with the evidence for and against it, and links to the original stories. A 3D radar shows the whole market at once.</p>
       <p class="tools">Next.js, React, TypeScript, Gemini</p>
-      <p class="actions"><a class="btn" href="https://website-market-trading.vercel.app">Open Market Radar</a><a class="text" href="https://github.com/Faishal25/radar-market">Source code<span class="vh"> for Market Radar</span></a></p>
+      <p class="actions"><a class="btn" href="https://website-market-trading.vercel.app">Open Market Radar</a></p>
     </div>
   </article>
 </section>
@@ -105,7 +126,7 @@
 
 <section class="band tint" id="demos">
   <h2>Try these in your browser</h2>
-  <p class="lead">I rebuilt four projects as small web demos, using their real code, models and results.</p>
+  <p class="lead">I rebuilt four projects as small web demos, using their real logic and models.</p>
 
   <article class="demo wide" id="gyro">
     <div class="window">
@@ -137,9 +158,8 @@
     <div>
       <h3>Practice session analyser</h3>
       <p>A Flutter app for Windows that reads a Bluetooth motion sensor during shooting or archery practice. It scores how steady you hold, detects each shot by itself and saves the session.</p>
-      <p>The demo uses the app’s own scoring and shot detection on a simulated sensor.</p>
+      <p>The demo runs the app’s own scoring and shot detection on simulated sensor data.</p>
       <p class="tools">Flutter, Dart, Bluetooth serial</p>
-      <a class="text" href="https://github.com/Faishal25/SSA_Windows">Source code<span class="vh"> for the practice session analyser</span></a>
     </div>
   </article>
 
@@ -153,9 +173,8 @@
       <div>
         <h3>HaloVet</h3>
         <p>A chatbot for a veterinary clinic. It asks about symptoms, predicts the type of illness and books a doctor.</p>
-        <p>This demo runs the consultation with the project’s trained model, 300 decision trees, right on this page. It was right for 59% of 37 test cases, so it is a class project and not veterinary advice.</p>
+        <p>This demo runs the consultation with the project’s trained model, 300 decision trees, right on this page.</p>
         <p class="tools">FastAPI, scikit-learn, Vertex AI</p>
-        <a class="text" href="https://github.com/Faishal25/tugas_besar_enterprise">Source code<span class="vh"> for HaloVet</span></a>
       </div>
     </article>
 
@@ -173,7 +192,6 @@
         <div class="j-view j-result">
           <p class="j-title">Hasil Scan</p>
           <p>Hasil Scan Anda: <b>jahe</b></p>
-          <div class="j-prob" id="j-prob"></div>
           <p class="j-h">Resep Untuk Anda</p>
           <div class="j-list" data-list="result"></div>
         </div>
@@ -185,9 +203,8 @@
       <div>
         <h3>JamuIN</h3>
         <p>An Android marketplace for small jamu producers. Take a photo of an ingredient and it suggests recipes.</p>
-        <p>In our team of six I put the image model online as a Flask API on Google Cloud Run. It recognised 97% of 450 test photos. The scan here replays a real result; the recipes are samples.</p>
+        <p>In our team of six I put the image model online as a Flask API on Google Cloud Run. It recognised 97% of 450 test photos. The recipes shown here are samples.</p>
         <p class="tools">Flask, TensorFlow, Cloud Run, Kotlin</p>
-        <a class="text" href="https://github.com/JamuIn">Source code<span class="vh"> for JamuIN</span></a>
       </div>
     </article>
   </div>
@@ -206,15 +223,14 @@
     <div>
       <h3>Headline generator</h3>
       <p>A small transformer I built from scratch for a deep learning course. It learned from 1,324 news headlines and writes a new one from a keyword.</p>
-      <p>These are real outputs saved in my notebook, rough grammar included.</p>
+      <p>The headlines in this demo were written by the model.</p>
       <p class="tools">TensorFlow, Keras, BERT tokenizer</p>
-      <a class="text" href="https://github.com/Faishal25/tugas_besar_deep_learning">Source code<span class="vh"> for the headline generator</span></a>
     </div>
   </article>
 </section>
 
 <section class="band">
-  <h2>More projects</h2>
+  <h2>Hardware and networks</h2>
   <div class="pair">
     <figure>
       <div class="pic led"><img src="img/fpga.webp" width="640" height="640" alt="FPGA board with its display lit" loading="lazy"></div>
@@ -226,6 +242,8 @@
     </figure>
   </div>
 </section>
+
+</div>
 
 <section class="band tint" id="experience">
   <div class="split">
@@ -281,7 +299,6 @@
       <p class="lead">Working on vehicles, connected hardware or a web app? Send a message.</p>
       <ul class="social">
         <li><a href="https://www.linkedin.com/in/muhammad-faishal-azhar-suherman-31489821a/">LinkedIn</a></li>
-        <li><a href="https://github.com/Faishal25">GitHub</a></li>
         <li><a href="https://api.whatsapp.com/send/?phone=628733030801">WhatsApp</a></li>
         <li><a href="https://www.instagram.com/suhermanazhar/">Instagram</a></li>
         <li><a href="https://www.youtube.com/@sstudio7988">YouTube</a></li>

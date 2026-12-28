@@ -55,6 +55,17 @@ h1{font-size:clamp(38px,4.7vw,68px);font-weight:800;letter-spacing:-.03em;line-h
 #note{font-weight:600;line-height:1.4;min-height:2.8em}
 .small{font-size:14px;color:var(--soft);line-height:1.4}
 
+/* Thesis */
+.thesis{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;background:var(--night);color:#fff}
+.thesis .lead{margin:20px 0 28px}
+.thesis .tools{margin:22px 0;color:#c3cdf7}
+.thesis .film{max-width:520px;width:100%;justify-self:end}
+.thesis video{box-shadow:0 0 0 1px #ffffff40}
+.steps li{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr);gap:2px 16px;padding:0 0 16px 30px}
+.steps li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:var(--orange)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:6px;top:23px;bottom:-1px;width:2px;background:#ffffff59}
+.steps b{font-weight:800}
+
 /* Projects */
 .feature{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:52px}
 .feature+.feature{margin-top:clamp(64px,8vw,110px)}
@@ -132,8 +143,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
   #links{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;padding:8px var(--side) 20px;background:var(--blue)}
   #links.open{display:flex}
   #links a{align-self:start}
-  .hero,.feature,.flip,.sekar,.split,.contact .split{grid-template-columns:minmax(0,1fr)}
+  .hero,.thesis,.feature,.flip,.sekar,.split,.contact .split{grid-template-columns:minmax(0,1fr)}
   .intro{padding:44px var(--side) 36px}
+  .thesis .film{justify-self:center}
   .flip .shot{order:0}
   .shot .phone{right:-6px}
   .feature{gap:52px}.flip{gap:28px}
@@ -144,6 +156,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
   .pair{grid-template-columns:minmax(0,1fr)}
   .rows li,.jobs>li,.layers div{grid-template-columns:minmax(0,1fr);gap:6px}
   .layers div:nth-child(n){margin-inline:0}
+  .steps li{grid-template-columns:minmax(0,1fr)}
   .modes{gap:5px}
   .modes button{padding-inline:11px}
   #pause{padding-inline:4px}

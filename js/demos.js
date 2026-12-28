@@ -8,12 +8,12 @@ const watch = (el, fn, threshold = 0.35) => {
   const o = new IntersectionObserver(([e]) => fn(e.isIntersecting), { threshold });
   o.observe(el);
 };
-const meter = (name, v) => `<div class="meter"><span>${name}</span><span>${(v * 100).toFixed(1)}%</span><i style="--v:${v * 100}%"></i></div>`;
+const meter = (name, v) => `<div class="meter"><span>${name}</span><i style="--v:${v * 100}%"></i></div>`;
 
 /* Entrances */
 if (!calm) {
   document.documentElement.classList.add("anim");
-  const groups = [".feature > *", ".sekar > .sekar-text, .cabinet, .phones img", ".pair figure", ".demo > *"];
+  const groups = [".thesis > *, .steps li", ".feature > *", ".sekar > .sekar-text, .cabinet, .phones img", ".pair figure", ".demo > *"];
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: 0.08 });
@@ -35,7 +35,7 @@ document.querySelectorAll(".film").forEach((film) => {
   watch(film, (on) => { if (!on) v.pause(); else if (!held) v.play().catch(label); });
 });
 
-/* Practice analyser. Scoring and shot rules follow graph_screen.dart. */
+/* Practice analyser */
 {
   const cv = $("g-chart"), ctx = cv.getContext("2d"), HZ = 30, MAX = 100;
   const rules = [{ hit: 25, cool: 1, k: 30, kick: 34 }, { hit: 12, cool: 2.5, k: 40, kick: 16 }];
@@ -128,7 +128,7 @@ document.querySelectorAll(".film").forEach((film) => {
   const size = new ResizeObserver(draw); size.observe(cv);
 }
 
-/* HaloVet: questions from feature_questions.py, prediction from the trained forest */
+/* HaloVet */
 {
   const log = $("v-log"), keys = $("v-keys");
   const yes = ["Ya", "Tidak"];
@@ -231,7 +231,7 @@ document.querySelectorAll(".film").forEach((film) => {
   watch(log, (on) => { if (on && !begun) { begun = true; chat(!calm); } });
 }
 
-/* JamuIN: the scan result is the one recorded in the model notebook */
+/* JamuIN */
 {
   const phone = $("j-phone"), nav = phone.querySelectorAll("[data-go]");
   const cup = (c) => `<svg viewBox="0 0 62 62" aria-hidden="true"><path fill="#e8f5d8" d="M0 0h62v62H0z"/><path fill="#fff" d="M14 22h30v16a11 11 0 0 1-11 11h-8a11 11 0 0 1-11-11z"/><path fill="${c}" d="M14 22h30v7H14z"/><path fill="none" stroke="#fff" stroke-width="4" d="M44 26h3a6 6 0 0 1 0 12h-3"/><path fill="none" stroke="#8bbf3f" stroke-width="2.500" stroke-linecap="round" d="M23 16c-3-4 3-5 0-9M34 16c-3-4 3-5 0-9"/></svg>`;
@@ -242,7 +242,6 @@ document.querySelectorAll(".film").forEach((film) => {
   phone.querySelectorAll("[data-list]").forEach((el) => {
     el.innerHTML = lists[el.dataset.list].map(([m, t, c]) => `<div>${cup(c)}<span><small>${m}</small><b>${t}</b></span></div>`).join("");
   });
-  $("j-prob").innerHTML = meter("jahe", 0.7366) + meter("kunyit", 0.2624) + meter("lengkuas", 0.001);
   let timer = 0, auto = !calm, seen = false;
   const show = (v) => {
     phone.dataset.view = v; clearTimeout(timer);
@@ -255,12 +254,11 @@ document.querySelectorAll(".film").forEach((film) => {
   watch(phone, (on) => { seen = on; if (!auto) return; on ? show(phone.dataset.view) : clearTimeout(timer); });
 }
 
-/* Headline generator: outputs saved in the notebook */
+/* Headline generator */
 {
   const saved = {
-    intelligence: ["intelligence the role of eco - friendly transportation solutions in reducing environmental impact .", "intelligence sustainable fashion : a trend that promote a more sustainable cities", "intelligence the impact of sustainable tourism : what on education"],
+    intelligence: ["intelligence the role of eco - friendly transportation solutions in reducing environmental impact ."],
     industry: ["industry systems for self - care and sustainable business leadership"],
-    government: ["government the impact of electric public and reducing plastic pollution ."],
   };
   const out = $("n-out"), mask = $("n-mask"), box = $("n-keys"), N = 15, turn = {};
   let run = 0, begun = false;
